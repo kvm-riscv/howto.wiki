@@ -9,27 +9,27 @@ To achieve this we need following images:
 
 The following sub-sections provide detailed steps to build and run RISC-V KVM on QEMU.
 
-# 1. Build QEMU with RISC-V Hypervisor Extension Emulation
+## 1. Build QEMU with RISC-V Hypervisor Extension Emulation
 
 TBD.
 
-# 2. Build OpenSBI Firmware with Hypervisor Extension Support
+## 2. Build OpenSBI Firmware with Hypervisor Extension Support
 
 TBD.
 
-# 3. Build Common Host & Guest Linux Kernel Image
+## 3. Build Common Host & Guest Linux Kernel Image
 
 TBD.
 
-# 4. Build KVMTOOL
+## 4. Build KVMTOOL
 
 TBD.
 
-# 5. Build Host RootFS with KVMTOOL and Guest Linux
+## 5. Build Host RootFS with KVMTOOL and Guest Linux
 
 TBD.
 
-# 6. Run RISC-V KVM on QEMU
+## 6. Run RISC-V KVM on QEMU
 
 TBD.
 
