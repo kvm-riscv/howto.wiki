@@ -18,7 +18,7 @@ cd qemu
 make
 cd ..
 ```
-The above steps will create `./qemu/riscv64-softmmu/qemu-system-riscv64` which will be our QEMU system emulator.
+The above commands will create `./qemu/riscv64-softmmu/qemu-system-riscv64` which will be our QEMU system emulator.
 
 ## 2. Build OpenSBI Firmware with Hypervisor Extension Support
 
@@ -30,7 +30,7 @@ CROSS_COMPILE=riscv64-linux-
 make PLATFORM=qemu/virt
 cd ..
 ```
-The above steps will create `opensbi/build/platform/qemu/virt/firmware/fw_jump.bin` which will be our M-mode runtime firmware.
+The above commands will create `opensbi/build/platform/qemu/virt/firmware/fw_jump.bin` which will be our M-mode runtime firmware.
 
 ## 3. Build Common Host & Guest Linux Kernel Image
 
@@ -44,7 +44,7 @@ mkdir build-riscv64
 make -C linux O=`pwd`/build-riscv64 ARCH=riscv defconfig
 make -C linux O=`pwd`/build-riscv64 ARCH=riscv
 ```
-The above steps will create `build-riscv64/arch/riscv/boot/Image` which will be our Guest and Host kernel.
+The above commands will create `build-riscv64/arch/riscv/boot/Image` which will be our Guest and Host kernel.
 
 ## 4. Build KVMTOOL
 
@@ -57,8 +57,9 @@ make lkvm-static
 ${CROSS_COMPILE}strip lkvm-static
 cd ..
 ```
+The above commands will create `kvmtool/lkvm-static` which will be our user-space tool for KVM RISC-V.
 
-## 5. Build Host RootFS with KVMTOOL and Guest Linux
+## 5. Build Host RootFS containing KVMTOOL and Guest Linux
 
 ```
 ARCH=riscv
@@ -83,6 +84,8 @@ cp -f ./kvmtool/lkvm-static busybox-1.27.2-kvm-riscv64/_install/apps
 cp -f ./build-riscv64/arch/riscv/boot/Image busybox-1.27.2-kvm-riscv64/_install/apps
 cd busybox-1.27.2-kvm-riscv64/_install; find ./ | cpio -o -H newc > ../../rootfs_kvm_riscv64.img; cd -
 ```
+The above commands will create `rootfs_kvm_riscv64.img` which will be our Host RootFS containing KVMTOOL and Guest Linux.
+
 
 ## 6. Run RISC-V KVM on QEMU
 
