@@ -18,6 +18,7 @@ cd qemu
 make
 cd ..
 ```
+The above steps will create `./qemu/riscv64-softmmu/qemu-system-riscv64` which will be our QEMU system emulator.
 
 ## 2. Build OpenSBI Firmware with Hypervisor Extension Support
 
@@ -29,8 +30,11 @@ CROSS_COMPILE=riscv64-linux-
 make PLATFORM=qemu/virt
 cd ..
 ```
+The above steps will create `opensbi/build/platform/qemu/virt/firmware/fw_jump.bin` which will be our M-mode runtime firmware.
 
 ## 3. Build Common Host & Guest Linux Kernel Image
+
+We can use same RISC-V 64bit Linux kernel as Guest and Host kernel so no need to compile them separately.
 
 ```
 git clone https://github.com/kvm-riscv/linux.git
@@ -40,6 +44,7 @@ mkdir build-riscv64
 make -C linux O=`pwd`/build-riscv64 ARCH=riscv defconfig
 make -C linux O=`pwd`/build-riscv64 ARCH=riscv
 ```
+The above steps will create `build-riscv64/arch/riscv/boot/Image` which will be our Guest and Host kernel.
 
 ## 4. Build KVMTOOL
 
