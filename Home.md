@@ -5,5 +5,5 @@ Some useful links regarding the KVM hypervisor are as follows:
 * [Wikipedia](https://en.wikipedia.org/wiki/Kernel-based_Virtual_Machine)
 
 The RISC-V port the KVM hypervisor is now available. This wiki is all about the KVM RISC-V hypervisor. Following is the list of useful KVM RISC-V tutorials:
-* [KVM RISC-V on QEMU](https://github.com/kvm-riscv/howto/wiki/KVM-RISCV-on-QEMU)
+* [KVM RISC-V 64bit on QEMU](https://github.com/kvm-riscv/howto/wiki/KVM-RISCV64-on-QEMU)
 
