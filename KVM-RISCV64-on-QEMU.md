@@ -20,7 +20,7 @@ cd ..
 ```
 The above commands will create `./qemu/riscv64-softmmu/qemu-system-riscv64` which will be our QEMU system emulator.
 
-## 2. Build OpenSBI Firmware
+## 2. Build OpenSBI Firmware with Hypervisor Extension Support
 
 ```
 git clone https://github.com/riscv/opensbi.git
