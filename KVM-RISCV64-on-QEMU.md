@@ -45,7 +45,24 @@ make -C linux O=`pwd`/build-riscv64 ARCH=riscv
 ```
 The above commands will create `build-riscv64/arch/riscv/boot/Image` which will be our Guest and Host kernel.
 
-## 4. Build KVMTOOL
+## 4. Add libfdt library to CROSS_COMPILE SYSROOT directory
+
+We need libfdt library in the cross-compile toolchain for compiling KVMTOOL RISC-V (described in next step). The libfdt library is generally not available in the cross-compile toolchain so we need to explicitly compile libfdt from DTC project and add it to CROSS_COMPILE SYSROOT directory.
+```
+git clone git://git.kernel.org/pub/scm/utils/dtc/dtc.git
+cd dtc
+ARCH=riscv
+CROSS_COMPILE=riscv64-linux-
+export CC=${CROSS_COMPILE}gcc
+TRIPLET=$($CC -dumpmachine)
+SYSROOT=$($CC -print-sysroot)
+make libfdt
+make DESTDIR=$SYSROOT PREFIX=/usr LIBDIR=/usr/lib install-lib install-includes
+cd ..
+```
+The above commands will install cross-compiled libfdt library at $SYSROOT/usr/lib directory of cross-compile toolchain.
+
+## 5. Build KVMTOOL
 
 ```
 git clone https://github.com/kvm-riscv/kvmtool.git
@@ -58,7 +75,7 @@ cd ..
 ```
 The above commands will create `kvmtool/lkvm-static` which will be our user-space tool for KVM RISC-V.
 
-## 5. Build Host RootFS containing KVMTOOL and Guest Linux
+## 6. Build Host RootFS containing KVMTOOL and Guest Linux
 
 ```
 ARCH=riscv
@@ -86,7 +103,7 @@ cd busybox-1.27.2-kvm-riscv64/_install; find ./ | cpio -o -H newc > ../../rootfs
 The above commands will create `rootfs_kvm_riscv64.img` which will be our Host RootFS containing KVMTOOL and Guest Linux.
 
 
-## 6. Run RISC-V KVM on QEMU
+## 7. Run RISC-V KVM on QEMU
 
 Run Host Linux with Host RootFS on QEMU
 ```
@@ -97,7 +114,7 @@ Run Guest Linux using KVMTOOL after Host Linux is booted
 ./apps/lkvm-static run -m 128 -c2 --console serial -p "console=ttyS0 earlycon=uart8250,mmio,0x3f8" -k ./apps/Image --debug
 ```
 
-## 7. Reference Bootlog
+## 8. Reference Bootlog
 
 ```
 anup@anup-ubuntu64:~/Work/riscv-test/kvm-riscv$ ./qemu/riscv64-softmmu/qemu-system-riscv64 -monitor null -cpu rv64,x-h=true -M virt -m 512M -display none -serial mon:stdio -bios opensbi/build/platform/qemu/virt/firmware/fw_jump.bin -kernel ./build-riscv64/arch/riscv/boot/Image -initrd ./rootfs_kvm_riscv64.img -append "root=/dev/ram rw console=ttyS0 earlycon=sbi"
