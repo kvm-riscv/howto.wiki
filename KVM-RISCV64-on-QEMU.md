@@ -1,6 +1,6 @@
 Currently, we can boot RISC-V 64bit SMP Guest using KVM RISC-V on QEMU. We use QEMU as our development vehicle for RISC-V hypervisor development. 
 
-To achieve this we need following components:
+To achieve this, we need following components:
 1. QEMU with RISC-V Hypervisor Extension Emulation
 2. OpenSBI Firmware with Hypervisor Extension Support
 3. Common Host & Guest Kernel
