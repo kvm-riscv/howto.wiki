@@ -4,6 +4,15 @@ Some useful links regarding the KVM hypervisor are as follows:
 * [Official Website](https://www.linux-kvm.org/page/Main_Page)
 * [Wikipedia](https://en.wikipedia.org/wiki/Kernel-based_Virtual_Machine)
 
-The RISC-V port the KVM hypervisor is now available. This wiki is all about the KVM RISC-V hypervisor. Following is the list of useful KVM RISC-V tutorials:
+This wiki is focused on the **KVM RISC-V** hypervisor (The RISC-V port the KVM hypervisor).
+
+Important KVM RISC-V related GIT repos are:
+* **KVM RISC-V:** [https://github.com/kvm-riscv/linux.git](https://github.com/kvm-riscv/linux.git)
+* **KVMTOOL RISC-V:** [https://github.com/kvm-riscv/kvmtool.git](https://github.com/kvm-riscv/kvmtool.git)
+* **QEMU-KVM RISC-V:** [https://github.com/kvm-riscv/qemu.git](https://github.com/kvm-riscv/qemu.git)
+
+The **common mailing list for KVM RISC-V related projects** is kvm-riscv@lists.infradead.org. To join this mailing list, visit [http://lists.infradead.org/mailman/listinfo/kvm-riscv](http://lists.infradead.org/mailman/listinfo/kvm-riscv)
+
+Following is the list of useful KVM RISC-V tutorials:
 * [KVM RISC-V 64bit on QEMU](https://github.com/kvm-riscv/howto/wiki/KVM-RISCV64-on-QEMU)
 
