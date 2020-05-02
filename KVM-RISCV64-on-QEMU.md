@@ -25,11 +25,11 @@ The above commands will create `./qemu/riscv64-softmmu/qemu-system-riscv64` whic
 ```
 git clone https://github.com/riscv/opensbi.git
 cd opensbi
-CROSS_COMPILE=riscv64-linux-
-make PLATFORM=qemu/virt
+CROSS_COMPILE=riscv64-unknown-linux-gnu-
+make PLATFORM=generic
 cd ..
 ```
-The above commands will create `opensbi/build/platform/qemu/virt/firmware/fw_jump.bin` which will be our M-mode runtime firmware.
+The above commands will create `opensbi/build/platform/generic/firmware/fw_jump.bin` which will be our M-mode runtime firmware.
 
 ## 3. Build Common Host & Guest Linux Kernel Image
 
@@ -38,7 +38,7 @@ We can use same RISC-V 64bit Linux kernel as Guest and Host kernel so no need to
 ```
 git clone https://github.com/kvm-riscv/linux.git
 ARCH=riscv
-CROSS_COMPILE=riscv64-linux-
+CROSS_COMPILE=riscv64-unknown-linux-gnu-
 mkdir build-riscv64
 make -C linux O=`pwd`/build-riscv64 ARCH=riscv defconfig
 make -C linux O=`pwd`/build-riscv64 ARCH=riscv
@@ -52,22 +52,22 @@ We need libfdt library in the cross-compile toolchain for compiling KVMTOOL RISC
 git clone git://git.kernel.org/pub/scm/utils/dtc/dtc.git
 cd dtc
 ARCH=riscv
-CROSS_COMPILE=riscv64-linux-
-export CC=${CROSS_COMPILE}gcc
+CROSS_COMPILE=riscv64-unknown-linux-gnu-
+export CC="${CROSS_COMPILE}gcc -mabi=lp64d -march=rv64gc"
 TRIPLET=$($CC -dumpmachine)
 SYSROOT=$($CC -print-sysroot)
 make libfdt
-make DESTDIR=$SYSROOT PREFIX=/usr LIBDIR=/usr/lib install-lib install-includes
+make EXTRA_CFLAGS="-mabi=lp64d" DESTDIR=$SYSROOT PREFIX=/usr LIBDIR=/usr/lib64/lp64d install-lib install-includes
 cd ..
 ```
-The above commands will install cross-compiled libfdt library at $SYSROOT/usr/lib directory of cross-compile toolchain.
+The above commands will install cross-compiled libfdt library at $SYSROOT/usr/lib64/lp64d directory of cross-compile toolchain.
 
 ## 5. Build KVMTOOL
 
 ```
 git clone https://github.com/kvm-riscv/kvmtool.git
 ARCH=riscv
-CROSS_COMPILE=riscv64-linux-
+CROSS_COMPILE=riscv64-unknown-linux-gnu-
 cd kvmtool
 make lkvm-static
 ${CROSS_COMPILE}strip lkvm-static
@@ -79,7 +79,7 @@ The above commands will create `kvmtool/lkvm-static` which will be our user-spac
 
 ```
 ARCH=riscv
-CROSS_COMPILE=riscv64-linux-
+CROSS_COMPILE=riscv64-unknown-linux-gnu-
 git clone https://github.com/kvm-riscv/howto.git
 wget https://busybox.net/downloads/busybox-1.27.2.tar.bz2
 tar -C . -xvf ./busybox-1.27.2.tar.bz2
