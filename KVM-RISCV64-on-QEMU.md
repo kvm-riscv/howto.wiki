@@ -7,7 +7,7 @@ To achieve this, we need following components:
 4. KVMTOOL
 5. Host RootFS with KVMTOOL and Guest Kernel
 
-The below sub-sections provide detailed steps to build and run RISC-V KVM on QEMU. All components except QEMU require a RISC-V 64bit cross-compiler so for we use Linux multilib toolchain from **RISC-V GNU Compiler Toolchain** project (Refer, https://github.com/riscv/riscv-gnu-toolchain). If you have a different RISC-V 64bit cross-compiler then set CROSS_COMPILE environment variable appropriately in steps below.
+The below sub-sections provide detailed steps to build and run RISC-V KVM on QEMU. All components except QEMU require a RISC-V 64bit cross-compiler so for we use **Linux multilib toolchain** from **RISC-V GNU Compiler Toolchain** project (Refer, https://github.com/riscv/riscv-gnu-toolchain). If you have a different RISC-V 64bit cross-compiler then set CROSS_COMPILE environment variable appropriately in steps below.
 
 ## 1. Build QEMU with RISC-V Hypervisor Extension Emulation
 
