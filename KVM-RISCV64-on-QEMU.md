@@ -25,7 +25,7 @@ The above commands will create `./qemu/riscv64-softmmu/qemu-system-riscv64` whic
 ```
 git clone https://github.com/riscv/opensbi.git
 cd opensbi
-CROSS_COMPILE=riscv64-unknown-linux-gnu-
+export CROSS_COMPILE=riscv64-unknown-linux-gnu-
 make PLATFORM=generic
 cd ..
 ```
@@ -37,11 +37,11 @@ We can use same RISC-V 64bit Linux kernel as Guest and Host kernel so no need to
 
 ```
 git clone https://github.com/kvm-riscv/linux.git
-ARCH=riscv
-CROSS_COMPILE=riscv64-unknown-linux-gnu-
+export ARCH=riscv
+export CROSS_COMPILE=riscv64-unknown-linux-gnu-
 mkdir build-riscv64
-make -C linux O=`pwd`/build-riscv64 ARCH=riscv defconfig
-make -C linux O=`pwd`/build-riscv64 ARCH=riscv
+make -C linux O=`pwd`/build-riscv64 defconfig
+make -C linux O=`pwd`/build-riscv64
 ```
 The above commands will create `build-riscv64/arch/riscv/boot/Image` which will be our Guest and Host kernel.
 
@@ -51,8 +51,8 @@ We need libfdt library in the cross-compile toolchain for compiling KVMTOOL RISC
 ```
 git clone git://git.kernel.org/pub/scm/utils/dtc/dtc.git
 cd dtc
-ARCH=riscv
-CROSS_COMPILE=riscv64-unknown-linux-gnu-
+export ARCH=riscv
+export CROSS_COMPILE=riscv64-unknown-linux-gnu-
 export CC="${CROSS_COMPILE}gcc -mabi=lp64d -march=rv64gc"
 TRIPLET=$($CC -dumpmachine)
 SYSROOT=$($CC -print-sysroot)
@@ -66,8 +66,8 @@ The above commands will install cross-compiled libfdt library at $SYSROOT/usr/li
 
 ```
 git clone https://github.com/kvm-riscv/kvmtool.git
-ARCH=riscv
-CROSS_COMPILE=riscv64-unknown-linux-gnu-
+export ARCH=riscv
+export CROSS_COMPILE=riscv64-unknown-linux-gnu-
 cd kvmtool
 make lkvm-static
 ${CROSS_COMPILE}strip lkvm-static
@@ -78,8 +78,8 @@ The above commands will create `kvmtool/lkvm-static` which will be our user-spac
 ## 6. Build Host RootFS containing KVMTOOL and Guest Linux
 
 ```
-ARCH=riscv
-CROSS_COMPILE=riscv64-unknown-linux-gnu-
+export ARCH=riscv
+export CROSS_COMPILE=riscv64-unknown-linux-gnu-
 git clone https://github.com/kvm-riscv/howto.git
 wget https://busybox.net/downloads/busybox-1.27.2.tar.bz2
 tar -C . -xvf ./busybox-1.27.2.tar.bz2
