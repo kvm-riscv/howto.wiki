@@ -1,26 +1,26 @@
-Currently, we can boot RISC-V 64bit SMP Guest using KVM RISC-V on QEMU. We use QEMU as our development vehicle for RISC-V hypervisor development. 
+Currently, we can boot RISC-V 64bit SMP Guest using KVM RISC-V on Spike.
 
 To achieve this, we need following components:
-1. QEMU with RISC-V Hypervisor Extension Emulation
-2. OpenSBI Firmware with Hypervisor Extension Support
+1. Spike Simulator
+2. OpenSBI Firmware
 3. Common Host & Guest Kernel
 4. KVMTOOL
 5. Host RootFS with KVMTOOL and Guest Kernel
 
 The below sub-sections provide detailed steps to build and run RISC-V KVM on QEMU. All components except QEMU require a RISC-V 64bit cross-compiler so for we use **Linux multilib toolchain** from **RISC-V GNU Compiler Toolchain** project (Refer, https://github.com/riscv/riscv-gnu-toolchain). If you have a different RISC-V 64bit cross-compiler then set CROSS_COMPILE environment variable appropriately in steps below.
 
-## 1. Build QEMU with RISC-V Hypervisor Extension Emulation
+## 1. Build Spike Simulator
 
 ```
-git clone https://github.com/kvm-riscv/qemu.git
-cd qemu
-./configure --target-list="riscv32-softmmu riscv64-softmmu"
+git clone https://github.com/riscv/riscv-isa-sim.git
+cd riscv-isa-sim
+./configure
 make
 cd ..
 ```
-The above commands will create `./qemu/riscv64-softmmu/qemu-system-riscv64` which will be our QEMU system emulator.
+The above commands will create `./riscv-isa-sim/spike` which will be our Spike simulator.
 
-## 2. Build OpenSBI Firmware with Hypervisor Extension Support
+## 2. Build OpenSBI Firmware
 
 ```
 git clone https://github.com/riscv/opensbi.git
@@ -29,7 +29,7 @@ export CROSS_COMPILE=riscv64-unknown-linux-gnu-
 make PLATFORM=generic
 cd ..
 ```
-The above commands will create `opensbi/build/platform/generic/firmware/fw_jump.bin` which will be our M-mode runtime firmware.
+The above commands will create `opensbi/build/platform/generic/firmware/fw_jump.elf` which will be our M-mode runtime firmware.
 
 ## 3. Build Common Host & Guest Linux Kernel Image
 
@@ -103,11 +103,11 @@ cd busybox-1.27.2-kvm-riscv64/_install; find ./ | cpio -o -H newc > ../../rootfs
 The above commands will create `rootfs_kvm_riscv64.img` which will be our Host RootFS containing KVMTOOL and Guest Linux.
 
 
-## 7. Run RISC-V KVM on QEMU
+## 7. Run RISC-V KVM on Spike
 
-Run Host Linux with Host RootFS on QEMU
+Run Host Linux with Host RootFS on Spike
 ```
-./qemu/riscv64-softmmu/qemu-system-riscv64 -monitor null -cpu rv64,x-h=true -M virt -m 512M -display none -serial mon:stdio -bios opensbi/build/platform/generic/firmware/fw_jump.bin -kernel ./build-riscv64/arch/riscv/boot/Image -initrd ./rootfs_kvm_riscv64.img -append "root=/dev/ram rw console=ttyS0 earlycon=sbi"
+./riscv-isa-sim/spike -m512 --isa rv64gch --kernel ./build-riscv64/arch/riscv/boot/Image --initrd ./rootfs_kvm_riscv64.img opensbi/build/platform/generic/firmware/fw_jump.elf
 ```
 Run Guest Linux using KVMTOOL after Host Linux is booted
 ```
