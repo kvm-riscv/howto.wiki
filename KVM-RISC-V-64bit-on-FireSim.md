@@ -24,7 +24,7 @@ make -C linux O=`pwd`/build-riscv64
 ```
 The above commands will create `build-riscv64/arch/riscv/boot/Image` which will be our Guest kernel.
 
-##2. Add libfdt library to CROSS_COMPILE SYSROOT directory
+## 2. Add libfdt library to CROSS_COMPILE SYSROOT directory
 
 We need libfdt library in the cross-compile toolchain for compiling KVMTOOL RISC-V (described in next step). The libfdt library is generally not available in the cross-compile toolchain so we need to explicitly compile libfdt from DTC project and add it to CROSS_COMPILE SYSROOT directory.
 ```
