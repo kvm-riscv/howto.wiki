@@ -16,5 +16,5 @@ The **common mailing list for KVM RISC-V related projects** is kvm-riscv@lists.i
 Following is the list of useful KVM RISC-V tutorials:
 * [KVM RISC-V 64bit on QEMU](https://github.com/kvm-riscv/howto/wiki/KVM-RISCV64-on-QEMU)
 * [KVM RISC-V 64bit on Spike](https://github.com/kvm-riscv/howto/wiki/KVM-RISCV64-on-Spike)
-* [KVM RISC-V 64bit on Firesim] (https://github.com/kvm-riscv/howto/wiki/KVM-RISC-V-64bit-on-FireSim)
+* [KVM RISC-V 64bit on Firesim](https://github.com/kvm-riscv/howto/wiki/KVM-RISC-V-64bit-on-FireSim)
 
