@@ -154,42 +154,45 @@ git checkout hyp
 Edit the 'parameters.scala' file to include the useHype parameter:
 
 firesim/target-design/chipyard/generators/boom/src/main/scala/common/parameters.scala
-
+```
 useSupervisor: Boolean = false,
 useHype: Boolean = false,
 useVM: Boolean = true,
 
+```
 ### 2.2 - Ariane
 Edit the 'ArianeTile.scala' file to include the useHype parameter:
 
 firesim/target-design/chipyard/generators/ariane/src/main/scala/ArianeTile.scala
 
+```
 'val useSupervisor: Boolean = false'
 'val useHype: Boolean = false'
 'val useDebug: Boolean = true'
 
+```
 ### 2.3 Extend Chipyard rocket configurations
 
 Edit the 'RocketConfigs.scala' file to define the QuadRocketHypConfig class:
 
 firesim/target-design/chipyard/generators/chipyard/src/main/scala/config/RocketConfigs.scala
-
+```
 class QuadRocketHypConfig extends Config(
 new freechips.rocketchip.subsystem.WithHyp ++
 new QuadRocketConfig)
-
+```
 Note: As a sugestion, add the class at the top of the file
 
 Edit the 'TargetConfigs.scala' file to include the QuadRocketHypConfig class:
 
 firesim/target-design/chipyard/generators/firechip/src/main/scala/TargetConfigs.scala
-
+```
 class FireSimQuadRocketHypConfig extends Config(
 new WithDefaultFireSimBridges ++
 new WithDefaultMemModel ++
 new WithFireSimConfigTweaks ++
 new chipyard.QuadRocketHypConfig)
-
+```
 Note: As a sugestion, add the class after the definition of the FireSimQuadRocketConfig class
 
 ## Reference
