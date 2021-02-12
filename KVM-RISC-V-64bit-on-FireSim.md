@@ -1,4 +1,4 @@
-Currently, we can boot RISC-V 64bit SMP Guest using KVM RISC-V on FireSim. The FPGA design is based on Rocket core with H extension enabled. The Rocket-H design is developed by @sandro2pinto & @josecm and available in Firesim Framework. This document will focus on the instructions on how to build/run various components to boot Guest Linux using KVM RISC-V.
+Currently, we can boot RISC-V 64bit SMP Guest using KVM RISC-V on FireSim. The FPGA design is based on Rocket core with H extension enabled. The Rocket-H design is developed by Sandro and his team from University of Minho, Portugal. They have made it available in AWS as an AFI image using Firesim. This document will focus on the instructions on how to build/run various components to boot Guest Linux using KVM RISC-V.
 
 To achieve this, we need following components:
 
@@ -97,7 +97,7 @@ make -C linux O=`pwd`/build-riscv64 defconfig
 Include the compiled rootfs in kernel config by adding following lines to the .config parameter or from menuconfig.
 
 ```
-CONFIG_INITRAMFS_SOURCE="rootfs_kvm_riscv64.cpio" 
+CONFIG_INITRAMFS_SOURCE="/<rootfs path>/rootfs_kvm_riscv64.cpio" 
 CONFIG_INITRAMFS_ROOT_UID=0
 CONFIG_INITRAMFS_ROOT_GID=0
 CONFIG_INITRAMFS_COMPRESSION_NONE=y
@@ -120,7 +120,7 @@ dtc rocket-firesim-minimal.dts > rocket-firesim-minimal.dtb
 git clone https://github.com/riscv/opensbi.git
 cd opensbi
 export CROSS_COMPILE=riscv64-unknown-linux-gnu-
-PLATFORM=generic FW_PAYLOAD_PATH=../build-riscv64/arch/riscv/boot/Image FW_FDT_PATH=../build-riscv64/firesim/rocket-firesim-minimal.dtb
+PLATFORM=generic FW_PAYLOAD_PATH=/<build path>/build-riscv64/arch/riscv/boot/Image FW_FDT_PATH=/<build path>/firesim/rocket-firesim-minimal.dtb
 cd ..
 ```
 The above commands will create `opensbi/build/platform/generic/firmware/fw_payload.elf` which will be the workload used for firesim.
@@ -224,7 +224,7 @@ Create a kvm.json file with the following content:
 }
 ```
 
-Upload the rootfs_kvm_riscv64.cpio and the final opensbi firmware image to ~/firesim/deploy/workloads/bao in the aws machine.
+Upload the rootfs_kvm_riscv64.cpio and the final opensbi firmware image to ~/firesim/deploy/workloads/bao in the AWS machine.
 
 The config_runtime.ini needs to be adopted for our usecase. The _defaulthwconfig_ should be set to **firesim-rocket-h-quadcore-no-nic-l2-llc4mb-ddr3** and the _workload_ should be set to **kvm.json** that you created just now. 
 
@@ -239,7 +239,7 @@ workloadname=kvm.json
 
 Finally, please refer to the FireSim documentation ["Running FireSim Single Node Simulations"](https://docs.fires.im/en/latest/Running-Simulations-Tutorial/Running-a-Single-Node-Simulation.html) to run the simulation. 
 
-In the uartlog, you should see the host linux booting. Once the host linux is booted completely, follow the below steps to start the guest.
+In the uartlog, you should see the host linux booting. Once the host host Linux is booted completely, follow the below steps to start the guest.
 
 ```
 mkdir /dev/hugepages 
