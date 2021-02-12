@@ -435,9 +435,30 @@ ttySIF0 at MMIO 0x54000000 (irq = 1, base_baud = 115200) is a SiFive UART v0
                Busybox Rootfs
 
 Please press Enter to activate this console. 
-#mkdir /dev/hugepages 
-#echo 64 > /proc/sys/vm/nr_hugepages
-#mount -t hugetlbfs hugetlbfs /dev/hugepages
+# cat /proc/cpuinfo 
+processor       : 0
+hart            : 1
+isa             : rv64imafdcsuh
+mmu             : sv39
+
+processor       : 1
+hart            : 0
+isa             : rv64imafdcsuh
+mmu             : sv39
+
+processor       : 2
+hart            : 2
+isa             : rv64imafdcsuh
+mmu             : sv39
+
+processor       : 3
+hart            : 3
+isa             : rv64imafdcsuh
+mmu             : sv39
+
+/ # mkdir /dev/hugepages
+/ # echo 128 > /proc/sys/vm/nr_hugepages
+/ # mount -t hugetlbfs hugetlbfs /dev/hugepages
 ./apps/lkvm-static run -m 128 -c2 --console serial -p "console=ttyS0 earlycon=uart8250,mmio,0x3f8" -k ./apps/Image --debug --hugetlbfs /dev/hugepages
   # lkvm run -k ./apps/Image -m 128 -c 2 --name guest-70
 [    2.131381] random: fast init done
@@ -581,7 +602,17 @@ Please press Enter to activate this console.
 [    0.139381] Kernel memory protection not selected by kernel config.
 [    0.140117] Run /virt/init as init process
 Mounting...
-/ # 
+/# cat /proc/cpuinfo 
+processor       : 0
+hart            : 0
+isa             : rv64imafdcsu
+mmu             : sv48
+
+processor       : 1
+hart            : 1
+isa             : rv64imafdcsu
+mmu             : sv48
+
 ```
 
 ## Reference
