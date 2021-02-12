@@ -193,7 +193,45 @@ new WithDefaultMemModel ++
 new WithFireSimConfigTweaks ++
 new chipyard.QuadRocketHypConfig)
 ```
-Note: As a sugestion, add the class after the definition of the FireSimQuadRocketConfig class
+Note: As a suggestion, add the class after the definition of the FireSimQuadRocketConfig class
+
+## 3. Update the hardware configuration to use the pre-built AFI image.
+
+We will use a pre-built AFI image available in "us-west-2" and "eu-west-1" regions. If you want to build your own AFI image, please refer to [1].
+
+Add these lines to firesim/deploy/config_hwdb.ini
+
+```
+[firesim-rocket-h-quadcore-no-nic-l2-llc4mb-ddr3]
+agfi=agfi-0fc72a5b136b0f1e7
+deploytripletoverride=None
+customruntimeconfig=None
+```
+## 4. Copy the opensbi firmware image to AWS
+
+```
+cd ~/firesim/deploy/workloads
+mkdir kvm
+```
+Create a kvm.json file with the following content:
+
+```
+{
+  "benchmark_name"            : "kvm",
+  "common_bootbinary"         : "fw_payload.elf",
+  "common_rootfs"             : "rootfs_kvm_riscv64.cpio",
+  "common_simulation_outputs" : ["uartlog"]
+}
+```
+
+Upload the rootfs_kvm_riscv64.cpio and the final opensbi firmware image to ~/firesim/deploy/workloads/bao in the aws machine.
+
+Finally, please refer to the FireSim documentation ["Running FireSim Single Node Simulations"](https://docs.fires.im/en/latest/Running-Simulations-Tutorial/Running-a-Single-Node-Simulation.html) to run the simulation. You'll just need to adapt the defaulthwconfig and workload fields in config_runtime.ini:
+
+defaulthwconfig=firesim-rocket-h-quadcore-no-nic-l2-llc4mb-ddr3
+...
+workloadname=kvm.json
+
 
 ## Reference
 1. https://github.com/sandro2pinto/bao-rocket-h-firesim
