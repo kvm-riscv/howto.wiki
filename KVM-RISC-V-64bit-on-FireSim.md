@@ -107,14 +107,14 @@ Build the linux kernel image now.
 make -C linux O=`pwd`/build-riscv64
 ```
 
-##7. Compile the device tree
+## 6. Compile the device tree
 
 ```
 cd firesim
 dtc rocket-firesim-minimal.dts > rocket-firesim-minimal.dtb
 ```
 
-## 8. Build OpenSBI Firmware
+## 7. Build OpenSBI Firmware
 
 ```
 git clone https://github.com/riscv/opensbi.git
