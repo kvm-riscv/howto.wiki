@@ -226,7 +226,7 @@ Create a kvm.json file with the following content:
 
 Upload the rootfs_kvm_riscv64.cpio and the final opensbi firmware image to ~/firesim/deploy/workloads/bao in the aws machine.
 
-Finally, please refer to the FireSim documentation ["Running FireSim Single Node Simulations"](https://docs.fires.im/en/latest/Running-Simulations-Tutorial/Running-a-Single-Node-Simulation.html) to run the simulation. The config_runtime.ini needs to be adopted for our usecase. The _defaulthwconfig_ should be set to "firesim-rocket-h-quadcore-no-nic-l2-llc4mb-ddr3" and the _workload_ should be set to kvm.json that you created just now. 
+Finally, please refer to the FireSim documentation ["Running FireSim Single Node Simulations"](https://docs.fires.im/en/latest/Running-Simulations-Tutorial/Running-a-Single-Node-Simulation.html) to run the simulation. The config_runtime.ini needs to be adopted for our usecase. The _defaulthwconfig_ should be set to **firesim-rocket-h-quadcore-no-nic-l2-llc4mb-ddr3** and the _workload_ should be set to **kvm.json** that you created just now. 
 
 Here is the snippet of config_runtime.ini
 
