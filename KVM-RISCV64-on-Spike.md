@@ -81,24 +81,24 @@ The above commands will create `kvmtool/lkvm-static` which will be our user-spac
 export ARCH=riscv
 export CROSS_COMPILE=riscv64-unknown-linux-gnu-
 git clone https://github.com/kvm-riscv/howto.git
-wget https://busybox.net/downloads/busybox-1.27.2.tar.bz2
-tar -C . -xvf ./busybox-1.27.2.tar.bz2
-mv ./busybox-1.27.2 ./busybox-1.27.2-kvm-riscv64
-cp -f ./howto/configs/busybox-1.27.2_defconfig busybox-1.27.2-kvm-riscv64/.config
-make -C busybox-1.27.2-kvm-riscv64 oldconfig
-make -C busybox-1.27.2-kvm-riscv64 install
-mkdir -p busybox-1.27.2-kvm-riscv64/_install/etc/init.d
-mkdir -p busybox-1.27.2-kvm-riscv64/_install/dev
-mkdir -p busybox-1.27.2-kvm-riscv64/_install/proc
-mkdir -p busybox-1.27.2-kvm-riscv64/_install/sys
-mkdir -p busybox-1.27.2-kvm-riscv64/_install/apps
-ln -sf /sbin/init busybox-1.27.2-kvm-riscv64/_install/init
-cp -f ./howto/configs/busybox/fstab busybox-1.27.2-kvm-riscv64/_install/etc/fstab
-cp -f ./howto/configs/busybox/rcS busybox-1.27.2-kvm-riscv64/_install/etc/init.d/rcS
-cp -f ./howto/configs/busybox/motd busybox-1.27.2-kvm-riscv64/_install/etc/motd
-cp -f ./kvmtool/lkvm-static busybox-1.27.2-kvm-riscv64/_install/apps
-cp -f ./build-riscv64/arch/riscv/boot/Image busybox-1.27.2-kvm-riscv64/_install/apps
-cd busybox-1.27.2-kvm-riscv64/_install; find ./ | cpio -o -H newc > ../../rootfs_kvm_riscv64.img; cd -
+wget https://busybox.net/downloads/busybox-1.33.1.tar.bz2
+tar -C . -xvf ./busybox-1.33.1.tar.bz2
+mv ./busybox-1.33.1 ./busybox-1.33.1-kvm-riscv64
+cp -f ./howto/configs/busybox-1.33.1_defconfig busybox-1.33.1-kvm-riscv64/.config
+make -C busybox-1.33.1-kvm-riscv64 oldconfig
+make -C busybox-1.33.1-kvm-riscv64 install
+mkdir -p busybox-1.33.1-kvm-riscv64/_install/etc/init.d
+mkdir -p busybox-1.33.1-kvm-riscv64/_install/dev
+mkdir -p busybox-1.33.1-kvm-riscv64/_install/proc
+mkdir -p busybox-1.33.1-kvm-riscv64/_install/sys
+mkdir -p busybox-1.33.1-kvm-riscv64/_install/apps
+ln -sf /sbin/init busybox-1.33.1-kvm-riscv64/_install/init
+cp -f ./howto/configs/busybox/fstab busybox-1.33.1-kvm-riscv64/_install/etc/fstab
+cp -f ./howto/configs/busybox/rcS busybox-1.33.1-kvm-riscv64/_install/etc/init.d/rcS
+cp -f ./howto/configs/busybox/motd busybox-1.33.1-kvm-riscv64/_install/etc/motd
+cp -f ./kvmtool/lkvm-static busybox-1.33.1-kvm-riscv64/_install/apps
+cp -f ./build-riscv64/arch/riscv/boot/Image busybox-1.33.1-kvm-riscv64/_install/apps
+cd busybox-1.33.1-kvm-riscv64/_install; find ./ | cpio -o -H newc > ../../rootfs_kvm_riscv64.img; cd -
 ```
 The above commands will create `rootfs_kvm_riscv64.img` which will be our Host RootFS containing KVMTOOL and Guest Linux.
 
