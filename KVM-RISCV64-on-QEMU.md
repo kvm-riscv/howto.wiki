@@ -12,13 +12,15 @@ The below sub-sections provide detailed steps to build and run RISC-V KVM on QEM
 ## 1. Build QEMU with RISC-V Hypervisor Extension Emulation
 
 ```
-git clone https://github.com/kvm-riscv/qemu.git
+git clone https://gitlab.com/qemu-project/qemu.git
 cd qemu
+git submodule init
+git submodule update --recursive
 ./configure --target-list="riscv32-softmmu riscv64-softmmu"
 make
 cd ..
 ```
-The above commands will create `./qemu/riscv64-softmmu/qemu-system-riscv64` which will be our QEMU system emulator.
+The above commands will create `./qemu/build/qemu-system-riscv64` which will be our QEMU system emulator.
 
 ## 2. Build OpenSBI Firmware
 
