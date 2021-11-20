@@ -5,9 +5,10 @@ To achieve this, we need following components:
 1. Rocket core RISC-V Hypervisor Extension enabled image in FireSim
 2. OpenSBI Firmware
 3. Host & Guest Kernel Image
-4. KVMTOOL
-5. Host RootFS with KVMTOOL and Guest Kernel
-6. AWS account with F1 access. The "eu-west-1" or "us-west-2" region must be selected as the AFI image is available in those two regions only.
+4. KVM RISC-V module
+5. KVMTOOL
+6. Host RootFS with KVM RISC-V module, KVMTOOL and Guest Kernel
+7. AWS account with F1 access. The "eu-west-1" or "us-west-2" region must be selected as the AFI image is available in those two regions only.
 
 The below sub-sections provide detailed steps to build and run RISC-V KVM on FireSim. All components except FireSim require a RISC-V 64bit cross-compiler so for we use Linux multilib toolchain from RISC-V GNU Compiler Toolchain project (Refer, https://github.com/riscv/riscv-gnu-toolchain). If you have a different RISC-V 64bit cross-compiler then set CROSS_COMPILE environment variable appropriately in steps below.
 
@@ -15,7 +16,7 @@ The Rocket-H design has limited memory and doesn't have any external IO support 
 
 # Building the software image
 
-## 1. Build Guest Linux Kernel Image
+## 1. Build Common Host & Guest Linux Kernel Image
 
 ```
 git clone https://github.com/kvm-riscv/linux.git
@@ -25,7 +26,9 @@ mkdir build-riscv64
 make -C linux O=`pwd`/build-riscv64 defconfig
 make -C linux O=`pwd`/build-riscv64
 ```
-The above commands will create `build-riscv64/arch/riscv/boot/Image` which will be our Guest kernel.
+The above commands will create:
+1. `build-riscv64/arch/riscv/boot/Image` which will be our Guest and Host kernel
+2. `build-riscv64/arch/riscv/kvm/kvm.ko` which will be our KVM RISC-V module
 
 ## 2. Add libfdt library to CROSS_COMPILE SYSROOT directory
 
@@ -80,19 +83,12 @@ cp -f ./howto/configs/busybox/rcS busybox-1.33.1-kvm-riscv64/_install/etc/init.d
 cp -f ./howto/configs/busybox/motd busybox-1.33.1-kvm-riscv64/_install/etc/motd
 cp -f ./kvmtool/lkvm-static busybox-1.33.1-kvm-riscv64/_install/apps
 cp -f ./build-riscv64/arch/riscv/boot/Image busybox-1.33.1-kvm-riscv64/_install/apps
+cp -f ./build-riscv64/arch/riscv/kvm/kvm.ko busybox-1.33.1-kvm-riscv64/_install/apps
 cd busybox-1.33.1-kvm-riscv64/_install; find ./ | cpio -o -H newc > ../../rootfs_kvm_riscv64.cpio; cd -
 ```
 The above commands will create `rootfs_kvm_riscv64.cpio` which will be our Host RootFS containing KVMTOOL and Guest Linux.
 
-## 5. Build Host Linux Kernel Image
-
-```
-git clone https://github.com/kvm-riscv/firesim.git
-cd linux
-git am ../firesim/0001-force-sifive-uart-config.patch
-cd build-riscv64
-make -C linux O=`pwd`/build-riscv64 defconfig
-```
+## 5. Re-build Host Linux Kernel Image with Initramfs
 
 Include the compiled rootfs in kernel config by adding following lines to the .config parameter or from menuconfig.
 
@@ -102,14 +98,16 @@ CONFIG_INITRAMFS_ROOT_UID=0
 CONFIG_INITRAMFS_ROOT_GID=0
 CONFIG_INITRAMFS_COMPRESSION_NONE=y
 ```
-Build the linux kernel image now.
+Re-build the linux kernel image now.
 ```
+make -C linux O=`pwd`/build-riscv64 oldconfig
 make -C linux O=`pwd`/build-riscv64
 ```
 
 ## 6. Compile the device tree
 
 ```
+git clone https://github.com/kvm-riscv/firesim.git
 cd firesim
 dtc rocket-firesim-minimal.dts > rocket-firesim-minimal.dtb
 ```
@@ -245,6 +243,7 @@ In the uartlog, you should see the host linux booting. Once the host host Linux 
 mkdir /dev/hugepages 
 echo 64 > /proc/sys/vm/nr_hugepages
 mount -t hugetlbfs hugetlbfs /dev/hugepages
+insmod apps/kvm.ko
 ./apps/lkvm-static run -m 256 -c2 --console serial -p "console=ttyS0 earlycon=uart8250,mmio,0x3f8" -k ./apps/Image --debug --hugetlbfs /dev/hugepages
 ```
 
@@ -459,6 +458,7 @@ mmu             : sv39
 / # mkdir /dev/hugepages
 / # echo 128 > /proc/sys/vm/nr_hugepages
 / # mount -t hugetlbfs hugetlbfs /dev/hugepages
+/ # insmod apps/kvm.ko
 ./apps/lkvm-static run -m 128 -c2 --console serial -p "console=ttyS0 earlycon=uart8250,mmio,0x3f8" -k ./apps/Image --debug --hugetlbfs /dev/hugepages
   # lkvm run -k ./apps/Image -m 128 -c 2 --name guest-70
 [    2.131381] random: fast init done
