@@ -4,8 +4,9 @@ To achieve this, we need following components:
 1. QEMU with RISC-V Hypervisor Extension Emulation
 2. OpenSBI Firmware
 3. Common Host & Guest Kernel
-4. KVMTOOL
-5. Host RootFS with KVMTOOL and Guest Kernel
+4. KVM RISC-V loadable module
+5. KVMTOOL
+6. Host RootFS with KVMTOOL and Guest Kernel
 
 The below sub-sections provide detailed steps to build and run RISC-V KVM on QEMU. All components except QEMU require a RISC-V 64bit cross-compiler so for we use **Linux multilib toolchain** from **RISC-V GNU Compiler Toolchain** project (Refer, https://github.com/riscv/riscv-gnu-toolchain). If you have a different RISC-V 64bit cross-compiler then set CROSS_COMPILE environment variable appropriately in steps below.
 
@@ -45,7 +46,9 @@ mkdir build-riscv64
 make -C linux O=`pwd`/build-riscv64 defconfig
 make -C linux O=`pwd`/build-riscv64
 ```
-The above commands will create `build-riscv64/arch/riscv/boot/Image` which will be our Guest and Host kernel.
+The above commands will create:
+1. `build-riscv64/arch/riscv/boot/Image` which will be our Guest and Host kernel
+2. `build-riscv64/arch/riscv/kvm/kvm.ko` which will be our KVM RISC-V loadable module
 
 ## 4. Add libfdt library to CROSS_COMPILE SYSROOT directory
 
@@ -100,6 +103,7 @@ cp -f ./howto/configs/busybox/rcS busybox-1.33.1-kvm-riscv64/_install/etc/init.d
 cp -f ./howto/configs/busybox/motd busybox-1.33.1-kvm-riscv64/_install/etc/motd
 cp -f ./kvmtool/lkvm-static busybox-1.33.1-kvm-riscv64/_install/apps
 cp -f ./build-riscv64/arch/riscv/boot/Image busybox-1.33.1-kvm-riscv64/_install/apps
+cp -f ./build-riscv64/arch/riscv/kvm/kvm.ko busybox-1.33.1-kvm-riscv64/_install/apps
 cd busybox-1.33.1-kvm-riscv64/_install; find ./ | cpio -o -H newc > ../../rootfs_kvm_riscv64.img; cd -
 ```
 The above commands will create `rootfs_kvm_riscv64.img` which will be our Host RootFS containing KVMTOOL and Guest Linux.
@@ -111,7 +115,11 @@ Run Host Linux with Host RootFS on QEMU
 ```
 ./qemu/riscv64-softmmu/qemu-system-riscv64 -cpu rv64,x-h=true -M virt -m 512M -nographic -bios opensbi/build/platform/generic/firmware/fw_jump.bin -kernel ./build-riscv64/arch/riscv/boot/Image -initrd ./rootfs_kvm_riscv64.img -append "root=/dev/ram rw console=ttyS0 earlycon=sbi"
 ```
-Run Guest Linux using KVMTOOL after Host Linux is booted
+Insert the KVM RISC-V loadable module
+```
+insmod apps/kvm.ko
+```
+Run Guest Linux using KVMTOOL after the KVM RISC-V loadable module is inserted
 ```
 ./apps/lkvm-static run -m 128 -c2 --console serial -p "console=ttyS0 earlycon=uart8250,mmio,0x3f8" -k ./apps/Image --debug
 ```
