@@ -4,9 +4,9 @@ To achieve this, we need following components:
 1. QEMU with RISC-V Hypervisor Extension Emulation
 2. OpenSBI Firmware
 3. Common Host & Guest Kernel
-4. KVM RISC-V loadable module
+4. KVM RISC-V module
 5. KVMTOOL
-6. Host RootFS with KVM RISC-V loadable module, KVMTOOL and Guest Kernel
+6. Host RootFS with KVM RISC-V module, KVMTOOL and Guest Kernel
 
 The below sub-sections provide detailed steps to build and run RISC-V KVM on QEMU. All components except QEMU require a RISC-V 64bit cross-compiler so for we use **Linux multilib toolchain** from **RISC-V GNU Compiler Toolchain** project (Refer, https://github.com/riscv/riscv-gnu-toolchain). If you have a different RISC-V 64bit cross-compiler then set CROSS_COMPILE environment variable appropriately in steps below.
 
@@ -48,7 +48,7 @@ make -C linux O=`pwd`/build-riscv64
 ```
 The above commands will create:
 1. `build-riscv64/arch/riscv/boot/Image` which will be our Guest and Host kernel
-2. `build-riscv64/arch/riscv/kvm/kvm.ko` which will be our KVM RISC-V loadable module
+2. `build-riscv64/arch/riscv/kvm/kvm.ko` which will be our KVM RISC-V module
 
 ## 4. Add libfdt library to CROSS_COMPILE SYSROOT directory
 
@@ -80,7 +80,7 @@ cd ..
 ```
 The above commands will create `kvmtool/lkvm-static` which will be our user-space tool for KVM RISC-V.
 
-## 6. Build Host RootFS containing KVMTOOL and Guest Linux
+## 6. Build Host RootFS containing KVM RISC-V module, KVMTOOL and Guest Linux
 
 ```
 export ARCH=riscv
@@ -115,11 +115,11 @@ Run Host Linux with Host RootFS on QEMU
 ```
 ./qemu/riscv64-softmmu/qemu-system-riscv64 -cpu rv64,x-h=true -M virt -m 512M -nographic -bios opensbi/build/platform/generic/firmware/fw_jump.bin -kernel ./build-riscv64/arch/riscv/boot/Image -initrd ./rootfs_kvm_riscv64.img -append "root=/dev/ram rw console=ttyS0 earlycon=sbi"
 ```
-Insert the KVM RISC-V loadable module
+Insert the KVM RISC-V module
 ```
 insmod apps/kvm.ko
 ```
-Run Guest Linux using KVMTOOL after the KVM RISC-V loadable module is inserted
+Run Guest Linux using KVMTOOL after the KVM RISC-V module is inserted
 ```
 ./apps/lkvm-static run -m 128 -c2 --console serial -p "console=ttyS0 earlycon=uart8250,mmio,0x3f8" -k ./apps/Image --debug
 ```
