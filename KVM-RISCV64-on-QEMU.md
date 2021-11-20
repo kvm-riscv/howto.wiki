@@ -62,7 +62,7 @@ export CC="${CROSS_COMPILE}gcc -mabi=lp64d -march=rv64gc"
 TRIPLET=$($CC -dumpmachine)
 SYSROOT=$($CC -print-sysroot)
 make libfdt
-make EXTRA_CFLAGS="-mabi=lp64d" DESTDIR=$SYSROOT PREFIX=/usr LIBDIR=/usr/lib64/lp64d install-lib install-includes
+make NO_PYTHON=1 NO_YAML=1 DESTDIR=$SYSROOT PREFIX=/usr LIBDIR=/usr/lib64/lp64d install-lib install-includes
 cd ..
 ```
 The above commands will install cross-compiled libfdt library at $SYSROOT/usr/lib64/lp64d directory of cross-compile toolchain.
