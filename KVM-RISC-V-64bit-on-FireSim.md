@@ -50,7 +50,7 @@ The above commands will install cross-compiled libfdt library at $SYSROOT/usr/li
 ## 3. Build KVMTOOL
 
 ```
-git clone https://github.com/kvm-riscv/kvmtool.git
+git clone https://git.kernel.org/pub/scm/linux/kernel/git/will/kvmtool.git
 export ARCH=riscv
 export CROSS_COMPILE=riscv64-unknown-linux-gnu-
 cd kvmtool
