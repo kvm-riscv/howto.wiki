@@ -244,7 +244,7 @@ mkdir /dev/hugepages
 echo 64 > /proc/sys/vm/nr_hugepages
 mount -t hugetlbfs hugetlbfs /dev/hugepages
 insmod apps/kvm.ko
-./apps/lkvm-static run -m 256 -c2 --console serial -p "console=ttyS0 earlycon=uart8250,mmio,0x3f8" -k ./apps/Image --debug --hugetlbfs /dev/hugepages
+./apps/lkvm-static run -m 256 -c2 --console serial -p "console=ttyS0 earlycon" -k ./apps/Image --debug --hugetlbfs /dev/hugepages
 ```
 
 # Reference bootlog

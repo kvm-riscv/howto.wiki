@@ -119,7 +119,7 @@ insmod apps/kvm.ko
 ```
 Run Guest Linux using KVMTOOL after the KVM RISC-V module is inserted
 ```
-./apps/lkvm-static run -m 128 -c2 --console serial -p "console=ttyS0 earlycon=uart8250,mmio,0x3f8" -k ./apps/Image --debug
+./apps/lkvm-static run -m 128 -c2 --console serial -p "console=ttyS0 earlycon" -k ./apps/Image --debug
 ```
 
 ## 8. Reference Bootlog
