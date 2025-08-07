@@ -111,7 +111,7 @@ The above commands will create `rootfs_kvm_riscv64.img` which will be our Host R
 
 Run Host Linux with Host RootFS on Spike
 ```
-./riscv-isa-sim/spike -m512 --isa rv64gch_zicntr_zihpm --kernel ./build-riscv64/arch/riscv/boot/Image --initrd ./rootfs_kvm_riscv64.img opensbi/build/platform/generic/firmware/fw_jump.elf
+./riscv-isa-sim/spike -m512 --isa rv64gcvh_zicntr_zihpm --kernel ./build-riscv64/arch/riscv/boot/Image --initrd ./rootfs_kvm_riscv64.img opensbi/build/platform/generic/firmware/fw_jump.elf
 ```
 Insert the KVM RISC-V module
 ```
